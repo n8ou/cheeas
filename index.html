@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الشطرنج الملكي | Royal Chess</title>
+  <meta name="description" content="لعبة شطرنج ملكية بتصميم عصور وسطى فاخر مع ذكاء اصطناعي" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=MedievalSharp&family=Cinzel:wght@400;700;900&family=Amiri:wght@400;700&family=UnifrakturMaguntia&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Ambient particles -->
+  <div class="particles" id="particles"></div>
+  <!-- Torch lights -->
+  <div class="torch torch-left"><div class="flame"></div></div>
+  <div class="torch torch-right"><div class="flame"></div></div>
+
+  <div class="game-wrapper">
+
+    <!-- Header -->
+    <header class="game-header">
+      <div class="header-ornament left">✦</div>
+      <h1 class="game-title">
+        <span class="title-ar">الشطرنج الملكي</span>
+        <span class="title-en">ROYAL CHESS</span>
+      </h1>
+      <div class="header-ornament right">✦</div>
+    </header>
+
+    <div class="game-container">
+
+      <!-- Left Panel: Black Player + Info -->
+      <aside class="side-panel left-panel">
+        <div class="player-card" id="card-black">
+          <div class="player-avatar-frame">
+            <div class="player-avatar black-avatar">♚</div>
+          </div>
+          <div class="player-info">
+            <div class="player-name-ar">الملك الأسود</div>
+            <div class="player-name-en">Black King</div>
+          </div>
+          <div class="player-timer" id="timer-black">10:00</div>
+          <div class="captured-row" id="captured-by-black"></div>
+        </div>
+
+        <div class="panel-divider"></div>
+
+        <div class="move-history-box">
+          <div class="box-title">سجل الحركات</div>
+          <div class="move-history" id="move-history"></div>
+        </div>
+
+        <div class="panel-divider"></div>
+
+        <div class="score-box">
+          <div class="score-item">
+            <span class="score-label">الأبيض</span>
+            <span class="score-value" id="score-white">0</span>
+          </div>
+          <div class="score-sep">—</div>
+          <div class="score-item">
+            <span class="score-label">الأسود</span>
+            <span class="score-value" id="score-black">0</span>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Center: Chess Board -->
+      <main class="board-section">
+        <div class="board-frame">
+          <div class="board-coords-top"></div>
+          <div class="board-inner">
+            <div class="board-coords-left" id="coords-left"></div>
+            <div class="chess-board" id="chess-board"></div>
+            <div class="board-coords-right" id="coords-right"></div>
+          </div>
+        </div>
+
+        <!-- Status bar -->
+        <div class="status-bar">
+          <div class="status-icon" id="status-icon">⚔</div>
+          <div class="status-text" id="status-text">دور الأبيض</div>
+        </div>
+      </main>
+
+      <!-- Right Panel: White Player + Controls -->
+      <aside class="side-panel right-panel">
+        <div class="player-card active" id="card-white">
+          <div class="player-avatar-frame">
+            <div class="player-avatar white-avatar">♔</div>
+          </div>
+          <div class="player-info">
+            <div class="player-name-ar">الملك الأبيض</div>
+            <div class="player-name-en">White King</div>
+          </div>
+          <div class="player-timer" id="timer-white">10:00</div>
+          <div class="captured-row" id="captured-by-white"></div>
+        </div>
+
+        <div class="panel-divider"></div>
+
+        <!-- Controls -->
+        <div class="controls-box">
+          <div class="box-title">التحكم</div>
+
+          <div class="control-group">
+            <label class="control-label">وضع اللعب</label>
+            <select class="ornate-select" id="game-mode">
+              <option value="pvp">لاعب ضد لاعب</option>
+              <option value="ai" selected>لاعب ضد الكمبيوتر</option>
+              <option value="online">اللعب عبر الإنترنت (Online)</option>
+            </select>
+          </div>
+
+          <div class="control-group" id="ai-difficulty-group">
+            <label class="control-label">مستوى الصعوبة</label>
+            <div class="difficulty-buttons">
+              <button class="diff-btn" data-level="1">سهل</button>
+              <button class="diff-btn active" data-level="3">متوسط</button>
+              <button class="diff-btn" data-level="5">صعب</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label">لون اللاعب</label>
+            <div class="color-choose">
+              <button class="color-btn active" data-color="w">أبيض ♔</button>
+              <button class="color-btn" data-color="b">أسود ♚</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-divider"></div>
+
+        <div class="action-buttons">
+          <button class="action-btn primary" id="btn-new-game">
+            <span class="btn-icon">⚔</span> لعبة جديدة
+          </button>
+          <button class="action-btn secondary" id="btn-undo">
+            <span class="btn-icon">↩</span> تراجع
+          </button>
+          <button class="action-btn secondary" id="btn-flip">
+            <span class="btn-icon">↕</span> قلب اللوح
+          </button>
+          <button class="action-btn secondary" id="btn-lang">
+            <span class="btn-icon">🌐</span> English
+          </button>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Promotion Modal -->
+  <div class="modal-overlay" id="promotion-modal" style="display:none">
+    <div class="modal-box">
+      <div class="modal-title">اختر ترقية البيدق</div>
+      <div class="promotion-options" id="promotion-options"></div>
+    </div>
+  </div>
+
+  <!-- Game Over Modal -->
+  <div class="modal-overlay" id="gameover-modal" style="display:none">
+    <div class="modal-box">
+      <div class="modal-crown">👑</div>
+      <div class="modal-title" id="gameover-title">كش مات!</div>
+      <div class="modal-subtitle" id="gameover-sub">فاز الأبيض بالمباراة</div>
+      <button class="action-btn primary" id="btn-play-again">العب مجدداً</button>
+    </div>
+  </div>
+
+  <!-- Online Modal -->
+  <div class="modal-overlay" id="online-modal" style="display:none">
+    <div class="modal-box">
+      <div class="modal-title" id="online-title">اللعب عبر الإنترنت</div>
+      <div class="modal-subtitle" id="online-sub">اختر إنشاء غرفة أو الانضمام لغرفة</div>
+      
+      <div class="online-actions" id="online-actions">
+        <button class="action-btn primary" id="btn-create-room">إنشاء غرفة</button>
+        <div style="margin: 1rem 0; color: var(--gold-dark);">أو</div>
+        <div style="display: flex; gap: 0.5rem;">
+          <input type="text" id="join-room-input" class="ornate-input" placeholder="رمز الغرفة" maxlength="5" style="text-transform: uppercase;">
+          <button class="action-btn secondary" id="btn-join-room">انضمام</button>
+        </div>
+      </div>
+
+      <div class="online-waiting" id="online-waiting" style="display:none">
+        <p id="online-waiting-text">رمز الغرفة الخاص بك:</p>
+        <h2 id="display-room-code" style="color: var(--gold-light); font-family: var(--font-title); letter-spacing: 4px; margin: 0.5rem 0; font-size: 2.5rem;">-----</h2>
+        <p id="online-waiting-sub" style="font-size: 0.8rem; opacity: 0.8;">في انتظار انضمام الخصم...</p>
+        <button class="action-btn secondary" id="btn-cancel-online" style="margin-top: 1rem;">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="chess-engine.js"></script>
+  <script src="chess-ui.js"></script>
+</body>
+</html>
